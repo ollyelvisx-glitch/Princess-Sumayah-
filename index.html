@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Belated Birthday Sumayah!</title>
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+            --text-dark: #2d3748;
+            --bg-light: #fff5f7;
+            --gray-light: #f7fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, var(--bg-light) 100%);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.2);
+            width: 100%;
+            max-width: 650px;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Navigation Tabs Bar */
+        .tabs-nav {
+            display: flex;
+            background: #fff0f3;
+            border-bottom: 2px solid #ffe5ec;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-pink);
+            background: rgba(255, 240, 243, 0.5);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-pink);
+            background: white;
+            border-bottom: 3px solid var(--primary-pink);
+        }
+
+        /* Tab Content Panes */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Home Tab Styles */
+        .home-container {
+            text-align: center;
+        }
+
+        .featured-img-wrapper {
+            width: 100%;
+            max-height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .home-container h2 {
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+        }
+
+        /* Wish Notes Tab Styles */
+        .wishes-content {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #4a5568;
+        }
+
+        .sweet-words {
+            margin-bottom: 25px;
+        }
+
+        .motivational-words {
+            background: #fff0f3;
+            border-left: 4px solid var(--primary-pink);
+            padding: 15px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-pink);
+            margin-top: 20px;
+        }
+
+        /* Gallery Tab Styles - Upgraded to handle images + videos seamlessly */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            background: var(--gray-light);
+            aspect-ratio: 3 / 4;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Media badge for videos */
+        .video-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        /* Global Interactive Button */
+        .confetti-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .confetti-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Happy Belated Birthday, Sumayah! 🌸</h1>
+            <p>A special space built just for you</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab(event, 'home')">Home</button>
+            <button class="tab-btn" onclick="openTab(event, 'wishes')">💝 Wish Notes</button>
+            <button class="tab-btn" onclick="openTab(event, 'gallery')">📸 Gallery</button>
+        </div>
+
+        <!-- Home Tab Content -->
+        <div id="home" class="tab-content active">
+            <div class="home-container">
+                <div class="featured-img-wrapper">
+                    <img src="img1.JPG" alt="Sumayah" class="featured-img">
+                </div>
+                <h2>Shine Bright, Sumayah ✨</h2>
+                <p style="color: #718096;">"An elegant soul deserves an elegant celebration." Explore your tabs to see your gallery, memories, and birthday notes!</p>
+            </div>
+            <button class="confetti-btn" onclick="celebrate('home')">Send Love! ❤️</button>
+        </div>
+
+        <!-- Wish Notes Tab Content -->
+        <div id="wishes" class="tab-content">
+            <div class="wishes-content">
+                <div class="sweet-words">
+                    <p>Happy belated birthday, Sumayah! I know this comes a day late, but the appreciation and warmth I have for you run deep every single day. You bring a beautiful, bright energy into the world, and you deserve to be celebrated to the absolute fullest.</p>
+                    <br>
+                    <p>I hope your day yesterday was filled with laughter, love, and all your favorite things. May this new chapter bring you endless reasons to smile, unforgettable memories, and the peace and happiness you so effortlessly give to others.</p>
+                </div>
+
+                <div class="motivational-words">
+                    <p>"As you step into this new age, never doubt how capable, strong, and brilliant you are. Keep chasing your dreams with the same graceful determination you've always shown. The world has big things in store for you, and I can't wait to see you conquer them all."</p>
+                </div>
+
+                <div class="signature">
+                    With love, <br>
+                    <span>Olly ✨</span>
+                </div>
+            </div>
+            <button class="confetti-btn" onclick="celebrate('wishes')">Click for Birthday Magic! 🎉</button>
+        </div>
+
+        <!-- Gallery Tab Content (Now featuring Videos!) -->
+        <div id="gallery" class="tab-content">
+            <div class="gallery-grid">
+                <!-- Row 1 Media -->
+                <div class="gallery-item"><img src="img2.JPG" alt="Sumayah Photo 2"></div>
+                <div class="gallery-item"><img src="img3.JPG" alt="Sumayah Photo 3"></div>
+                
+                <!-- Row 2 Media: Videos introduced smoothly -->
+                <div class="gallery-item">
+                    <span class="video-badge">▶ VIDEO</span>
+                    <video src="vid2.mp4" controls loop muted></video>
+                </div>
+                <div class="gallery-item">
+                    <span class="video-badge">▶ VIDEO</span>
+                    <video src="vid1.mp4" controls loop muted></video>
+                </div>
+
+                <!-- Row 3 Media -->
+                <div class="gallery-item"><img src="img4.JPG" alt="Sumayah Photo 4"></div>
+                <div class="gallery-item"><img src="img5.JPG" alt="Sumayah Photo 5"></div>
+            </div>
+            <button class="confetti-btn" onclick="celebrate('gallery')">Drop Confetti! ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function openTab(evt, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Fun Alert Messages
+        function celebrate(tab) {
+            if (tab === 'home') {
+                alert("💖 Love sent to Sumayah from Olly!");
+            } else if (tab === 'wishes') {
+                alert("✨ Olly wishes you the absolute best year ahead, Sumayah! Keep shining! ✨");
+            } else {
+                alert("🎉 Boom! Virtual confetti showered over your stunning gallery!");
+            }
+        }
+    </script>
+</body>
+</html>
